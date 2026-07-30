@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 1 - Exercise 9 - A Long and Healthy Life</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Poppins','Nunito',Arial,sans-serif;
+    background: linear-gradient(135deg,#4b1d8c 0%, #6a1fb5 45%, #3d1075 100%);
+    min-height:100vh;
+    padding: 30px 15px 60px;
+    color:#222;
+    animation: fadeInPage 0.8s ease;
+  }
+
+  @keyframes fadeInPage {
+    from { opacity:0; transform:translateY(10px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+
+  .container { max-width:900px; margin:0 auto; }
+
+  /* ===== HEADER ===== */
+  .header-box {
+    background: linear-gradient(135deg,#e6236f,#ff4d94);
+    border-radius:26px;
+    padding:30px 20px;
+    text-align:center;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+    animation: popIn 0.7s ease;
+    position:relative;
+  }
+
+  @keyframes popIn {
+    from { opacity:0; transform:scale(0.92); }
+    to { opacity:1; transform:scale(1); }
+  }
+
+  .fullscreen-btn {
+    position:absolute; top:16px; right:16px;
+    background:rgba(255,255,255,0.25);
+    border:none; color:#fff;
+    width:38px; height:38px; border-radius:50%;
+    font-size:16px; cursor:pointer;
+    transition: background 0.2s ease;
+  }
+  .fullscreen-btn:hover { background:rgba(255,255,255,0.4); }
+
+  .header-box h1 {
+    color:#ffffff; text-transform:uppercase;
+    font-size:clamp(20px,4vw,30px);
+    letter-spacing:1px;
+    text-shadow:0 2px 6px rgba(0,0,0,0.25);
+  }
+
+  .header-box h2 {
+    color:#fff44f; font-size:clamp(15px,3vw,20px);
+    margin-top:8px; font-weight:700; letter-spacing:0.5px;
+  }
+
+  .header-box h3 {
+    color:#fff; font-size:clamp(13px,2.4vw,16px);
+    margin-top:10px; font-weight:600; opacity:0.95;
+  }
+
+  .header-box p.instruction-en {
+    color:#fff; margin-top:16px; font-size:15px; font-style:italic;
+  }
+
+  .header-box p.instruction-vi {
+    color:#fff0f6; margin-top:10px; font-size:14px;
+    background: rgba(255,255,255,0.15);
+    display:inline-block; padding:8px 16px; border-radius:14px;
+  }
+
+  /* ===== AUDIO SECTION ===== */
+  .audio-section {
+    background:#ffffff; border-radius:22px; margin-top:24px;
+    padding:22px 20px; box-shadow:0 10px 25px rgba(0,0,0,0.25); text-align:center;
+  }
+
+  .audio-section .headphone-icon { font-size:34px; }
+
+  .audio-section p.audio-caption {
+    margin:10px 0 16px; color:#4b1d8c; font-weight:600; font-size:15px;
+  }
+
+  audio { width:100%; max-width:600px; outline:none; }
+
+  .audio-extra-controls {
+    display:flex; justify-content:center; gap:12px; margin-top:14px; flex-wrap:wrap;
+  }
+
+  .mini-btn {
+    background:#f0e6fb; border:none; color:#4b1d8c; font-weight:700;
+    padding:8px 14px; border-radius:12px; cursor:pointer; font-size:13.5px;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .mini-btn:hover { background:#e0cffb; transform:translateY(-2px); }
+
+  .sound-toggle-wrap {
+    margin-top:14px; font-size:13px; color:#4b1d8c;
+    display:flex; justify-content:center; align-items:center; gap:8px;
+  }
+
+  .timer-box {
+    text-align:center; margin-top:14px; font-weight:700;
+    color:#fff44f; font-size:16px; letter-spacing:0.5px;
+  }
+
+  /* ===== IDIOMS SECTION ===== */
+  .idioms-section {
+    background: linear-gradient(135deg,#fff8e1,#f3e9ff);
+    border:2px solid #ffd966;
+    border-radius:22px;
+    margin-top:22px;
+    padding:20px 22px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.18);
+  }
+
+  .idioms-header {
+    display:flex; justify-content:space-between; align-items:center; cursor:pointer;
+  }
+
+  .idioms-header h3 {
+    color:#7a5300; font-size:17px; display:flex; align-items:center; gap:8px;
+  }
+
+  .idioms-toggle-btn {
+    background:#ffd966; border:none; color:#5c4200; font-weight:700;
+    padding:8px 14px; border-radius:12px; cursor:pointer; font-size:13px;
+    transition: background 0.2s ease;
+  }
+  .idioms-toggle-btn:hover { background:#ffcc33; }
+
+  .idioms-body { margin-top:16px; display:flex; flex-direction:column; gap:16px; }
+
+  .idiom-card {
+    background:rgba(255,255,255,0.6);
+    border-radius:16px;
+    padding:14px 16px;
+  }
+
+  .idiom-card .idiom-title {
+    font-weight:800; color:#8a2be2; font-size:16px; margin-bottom:6px;
+  }
+
+  .idiom-card .idiom-meaning { color:#333; font-size:14.5px; margin-bottom:6px; }
+  .idiom-card .idiom-example { font-style:italic; color:#555; font-size:14px; margin-bottom:6px; }
+  .idiom-card .idiom-vi { color:#7a1f6e; font-size:14px; font-weight:600; }
+
+  /* ===== PROGRESS BAR ===== */
+  .progress-section {
+    margin-top:22px; background:#ffffff; border-radius:18px;
+    padding:16px 20px; box-shadow:0 8px 20px rgba(0,0,0,0.2);
+  }
+
+  .progress-text {
+    display:flex; justify-content:space-between; font-size:14px;
+    font-weight:600; color:#4b1d8c; margin-bottom:8px;
+  }
+
+  .progress-track { background:#f0e6fb; border-radius:20px; height:16px; overflow:hidden; }
+
+  .progress-fill {
+    height:100%; width:0%;
+    background: linear-gradient(90deg,#e6236f,#ff8fb3);
+    border-radius:20px; transition: width 0.4s ease;
+  }
+
+  /* ===== QUESTIONS ===== */
+  .questions-list { margin-top:26px; display:flex; flex-direction:column; gap:20px; }
+
+  .question-card {
+    background:#ffffff; border:2px solid #ffd6e8; border-radius:22px;
+    padding:22px 22px; box-shadow:0 8px 22px rgba(0,0,0,0.18);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+    scroll-margin-top: 20px;
+  }
+
+  .question-card.highlight {
+    animation: shake 0.5s ease;
+    border-color:#ffca4d;
+    box-shadow:0 0 0 4px rgba(255,202,77,0.45);
+  }
+
+  @keyframes shake {
+    0%,100% { transform:translateX(0); }
+    20%,60% { transform:translateX(-6px); }
+    40%,80% { transform:translateX(6px); }
+  }
+
+  .question-header { display:flex; align-items:flex-start; gap:14px; margin-bottom:16px; }
+
+  .question-number {
+    flex-shrink:0; width:38px; height:38px; border-radius:50%;
+    background:#4b1d8c; color:#fff; display:flex; align-items:center;
+    justify-content:center; font-weight:700; font-size:16px;
+  }
+
+  .question-statement {
+    color:#1e1b3a; font-size:16px; line-height:1.5; font-weight:600; padding-top:4px;
+  }
+
+  .options-list { display:flex; flex-direction:column; gap:12px; }
+
+  .option-btn {
+    display:flex; align-items:center; gap:12px;
+    background:#e8f4ff; border:2px solid transparent; border-radius:16px;
+    padding:14px 16px; cursor:pointer; font-size:15px; color:#1c3d5a;
+    transition: all 0.2s ease; text-align:left;
+  }
+
+  .option-btn:hover { transform: translateY(-2px); filter:brightness(0.97); }
+
+  .option-letter {
+    flex-shrink:0; width:30px; height:30px; border-radius:50%;
+    background:#ffffff; border:2px solid #90c8f0;
+    display:flex; align-items:center; justify-content:center;
+    font-weight:800; color:#1c3d5a; font-size:14px;
+  }
+
+  .option-btn.selected {
+    background:#e5d9ff; border-color:#8a2be2; color:#3a1466;
+  }
+  .option-btn.selected .option-letter {
+    background:#8a2be2; color:#fff; border-color:#8a2be2;
+  }
+
+  .option-btn.correct-answer {
+    background:#c9f6d5 !important; border-color:#1e8a44 !important; color:#125c2c !important;
+  }
+  .option-btn.correct-answer .option-letter {
+    background:#1e8a44 !important; color:#fff !important; border-color:#1e8a44 !important;
+  }
+
+  .option-btn.wrong-answer {
+    background:#ffd4d9 !important; border-color:#c81e34 !important; color:#7f0f1e !important;
+  }
+  .option-btn.wrong-answer .option-letter {
+    background:#c81e34 !important; color:#fff !important; border-color:#c81e34 !important;
+  }
+
+  .option-btn.disabled { cursor:not-allowed; pointer-events:none; opacity:0.95; }
+
+  .answer-detail {
+    margin-top:12px; font-size:13.5px; color:#8a1f36; font-weight:600; display:none;
+  }
+
+  /* ===== CHECK BUTTON ===== */
+  .check-btn-wrap { text-align:center; margin-top:30px; }
+
+  .check-btn {
+    background: linear-gradient(135deg,#e6236f,#8a2be2);
+    color:#fff; font-weight:800; font-size:18px; padding:16px 42px;
+    border:none; border-radius:50px; cursor:pointer;
+    box-shadow:0 10px 24px rgba(0,0,0,0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .check-btn:hover { transform: translateY(-3px); box-shadow:0 14px 28px rgba(0,0,0,0.45); }
+
+  .notice-box {
+    display:none; max-width:900px; margin:16px auto 0;
+    background:#fff3cd; border:2px solid #ffca4d; color:#7a5300;
+    padding:14px 18px; border-radius:14px; text-align:center;
+    font-weight:600; box-shadow:0 6px 16px rgba(0,0,0,0.2);
+  }
+
+  /* ===== RESULT ===== */
+  .result-section {
+    display:none; margin-top:30px;
+    background: linear-gradient(160deg,#ffffff,#fff5fa);
+    border:2px solid #ffc2dd; border-radius:24px; padding:28px 24px;
+    text-align:center; box-shadow:0 12px 30px rgba(0,0,0,0.3);
+    animation: popIn 0.6s ease;
+  }
+
+  .result-section h2 { color:#4b1d8c; font-size:22px; margin-bottom:16px; letter-spacing:0.5px; }
+  .result-section .medal { font-size:36px; margin-bottom:6px; }
+
+  .result-grid {
+    display:grid; grid-template-columns:repeat(2,1fr); gap:14px;
+    max-width:520px; margin:0 auto 18px;
+  }
+
+  @media (max-width:480px){ .result-grid { grid-template-columns:1fr; } }
+
+  .result-item {
+    background:#f7f0ff; border-radius:14px; padding:12px;
+    font-weight:600; color:#3a1466; font-size:15px;
+  }
+
+  .score-highlight { font-size:20px; color:#e6236f; }
+
+  .feedback-en { font-size:18px; font-weight:700; color:#e6236f; margin-top:6px; }
+  .feedback-vi { font-size:14.5px; color:#4b1d8c; margin-top:6px; font-style:italic; }
+  .celebrate-icons { font-size:30px; margin-top:10px; }
+
+  /* ===== ANSWER KEY ===== */
+  .answer-key-section {
+    display:none; margin-top:20px; background:#fff; border-radius:20px;
+    padding:20px 22px; box-shadow:0 8px 20px rgba(0,0,0,0.2);
+  }
+
+  .answer-key-section h3 { color:#4b1d8c; margin-bottom:14px; text-align:center; }
+
+  .answer-key-table {
+    width:100%; border-collapse:collapse; margin-bottom:20px; font-size:14px;
+  }
+  .answer-key-table th, .answer-key-table td {
+    border:1px solid #eadcf7; padding:8px; text-align:center; color:#333;
+  }
+  .answer-key-table th { background:#f7f0ff; color:#4b1d8c; }
+
+  .explanation-item {
+    padding:10px 12px; border-bottom:1px dashed #eadcf7; font-size:14px; color:#333;
+  }
+  .explanation-item:last-child { border-bottom:none; }
+  .explanation-item .exp-title { font-weight:700; color:#4b1d8c; }
+  .explanation-item .exp-your { color:#c81e34; font-weight:600; }
+  .explanation-item .exp-correct { color:#1e8a44; font-weight:600; }
+
+  /* ===== ACTION BUTTONS ===== */
+  .action-buttons {
+    display:none; flex-wrap:wrap; justify-content:center; gap:14px; margin-top:26px;
+  }
+
+  .action-btn {
+    padding:12px 22px; border-radius:40px; border:none; font-weight:700;
+    font-size:14.5px; cursor:pointer; color:#fff;
+    box-shadow:0 6px 16px rgba(0,0,0,0.25); transition: transform 0.2s ease;
+  }
+  .action-btn:hover { transform: translateY(-2px); }
+
+  .btn-redo { background:#ff8f3f; }
+  .btn-relisten { background:#2196c9; }
+  .btn-showanswer { background:#8a2be2; }
+  .btn-clear { background:#c0392b; }
+
+  .clear-wrap { text-align:center; margin-top:20px; }
+
+  footer.note { text-align:center; color:#e8daff; font-size:12.5px; margin-top:34px; }
+
+  /* ===== CONFETTI ===== */
+  .confetti-piece {
+    position:fixed; top:-10px; width:8px; height:14px; opacity:0.9;
+    animation: confettiFall linear forwards; z-index:9999;
+  }
+  @keyframes confettiFall {
+    to { transform: translateY(110vh) rotate(360deg); opacity:0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ================= HEADER ================= -->
+  <div class="header-box">
+    <button class="fullscreen-btn" id="fullscreenBtn" title="Toàn màn hình">⛶</button>
+    <h1>🎧 Unit 1 – Exercise 9</h1>
+    <h2>A LONG AND HEALTHY LIFE</h2>
+    <h3>LISTENING PRACTICE – HEALTHY LIFESTYLES AND EXERCISE HABITS</h3>
+    <p class="instruction-en">Listen to a conversation about healthy lifestyles and exercise habits. Choose the best answer A, B, C, or D.</p>
+    <p class="instruction-vi">🎧 Nghe đoạn hội thoại, chọn đáp án đúng nhất A, B, C hoặc D cho cả 5 câu, sau đó bấm "KIỂM TRA KẾT QUẢ".</p>
+  </div>
+
+  <!-- ================= AUDIO PLAYER ================= -->
+  <div class="audio-section">
+    <div class="headphone-icon">🎧</div>
+    <p class="audio-caption">Click Play to listen to the conversation.</p>
+    <!--
+      LƯU Ý: Tệp HTML này và tệp mp3 dưới đây phải được đặt CÙNG một thư mục
+      thì âm thanh mới phát được. Không đổi tên tệp mp3 trừ khi cũng sửa
+      thuộc tính src bên dưới cho khớp.
+    -->
+    <audio id="listeningAudio" controls preload="metadata">
+        <source src="AUDIO LISTENING UNIT 1 A LONG HEALTHY LIFE - EXERCISE 9.mp3" type="audio/mpeg">
+        Trình duyệt của bạn không hỗ trợ phát âm thanh.
+    </audio>
+
+    <div class="audio-extra-controls">
+      <button class="mini-btn" id="rewind10Btn">⏪ Tua lại 10s</button>
+      <button class="mini-btn" id="restartBtn">⏮ Nghe lại từ đầu</button>
+    </div>
+
+    <div class="sound-toggle-wrap">
+      <input type="checkbox" id="sfxToggle" checked>
+      <label for="sfxToggle">Bật âm thanh hiệu ứng (click, chúc mừng)</label>
+    </div>
+
+    <div class="timer-box" id="timerBox">Thời gian: 00:00</div>
+  </div>
+
+  <!-- ================= IDIOMS SECTION ================= -->
+  <div class="idioms-section">
+    <div class="idioms-header" id="idiomsHeaderToggle">
+      <h3>💡 USEFUL IDIOMS</h3>
+      <button class="idioms-toggle-btn" id="idiomsToggleBtn">ẨN IDIOMS</button>
+    </div>
+    <div class="idioms-body" id="idiomsBody">
+      <div class="idiom-card">
+        <div class="idiom-title">"feel like a million bucks"</div>
+        <div class="idiom-meaning"><strong>Meaning:</strong> feel in very good health</div>
+        <div class="idiom-example">"Hey, some people get tired after a long day's work, but I feel like a million bucks."</div>
+        <div class="idiom-vi">Nghĩa tiếng Việt: Cảm thấy rất khỏe mạnh, tràn đầy năng lượng.</div>
+      </div>
+      <div class="idiom-card">
+        <div class="idiom-title">"play it safe"</div>
+        <div class="idiom-meaning"><strong>Meaning:</strong> be careful and not take chances</div>
+        <div class="idiom-example">"My knee still hurts, so I'm going to play it safe and not go jogging today."</div>
+        <div class="idiom-vi">Nghĩa tiếng Việt: Chọn phương án an toàn, thận trọng và không mạo hiểm.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= PROGRESS BAR ================= -->
+  <div class="progress-section">
+    <div class="progress-text">
+      <span id="progressLabel">Đã hoàn thành: 0/5 câu – 0%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <!-- ================= NOTICE BOX ================= -->
+  <div class="notice-box" id="noticeBox"></div>
+
+  <!-- ================= QUESTIONS LIST ================= -->
+  <div class="questions-list" id="questionsList"></div>
+
+  <!-- ================= CHECK BUTTON ================= -->
+  <div class="check-btn-wrap">
+    <button class="check-btn" id="checkBtn">✓ KIỂM TRA KẾT QUẢ</button>
+  </div>
+
+  <!-- ================= RESULT SECTION ================= -->
+  <div class="result-section" id="resultSection">
+    <div class="medal" id="resultMedal">🏆</div>
+    <h2>🏆 KẾT QUẢ CỦA BẠN</h2>
+    <div class="result-grid">
+      <div class="result-item" id="rCorrect">Số câu đúng: 0/5</div>
+      <div class="result-item" id="rWrong">Số câu sai: 0/5</div>
+      <div class="result-item score-highlight" id="rScore">Điểm: 0/10</div>
+      <div class="result-item" id="rPercent">Tỉ lệ chính xác: 0%</div>
+      <div class="result-item" id="rTime">Thời gian hoàn thành: 00:00</div>
+    </div>
+    <div class="feedback-en" id="feedbackEn"></div>
+    <div class="feedback-vi" id="feedbackVi"></div>
+    <div class="celebrate-icons" id="celebrateIcons"></div>
+  </div>
+
+  <!-- ================= ANSWER KEY SECTION ================= -->
+  <div class="answer-key-section" id="answerKeySection">
+    <h3>📋 ĐÁP ÁN EXERCISE 9</h3>
+    <table class="answer-key-table">
+      <tr><th>Câu hỏi</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+      <tr><th>Đáp án</th><td>A</td><td>C</td><td>D</td><td>A</td><td>B</td></tr>
+    </table>
+    <div id="explanationList"></div>
+  </div>
+
+  <!-- ================= ACTION BUTTONS ================= -->
+  <div class="action-buttons" id="actionButtons">
+    <button class="action-btn btn-redo" id="redoBtn">🔄 LÀM LẠI</button>
+    <button class="action-btn btn-relisten" id="relistenBtn">🎧 NGHE LẠI</button>
+    <button class="action-btn btn-showanswer" id="showAnswerBtn">📋 XEM ĐÁP ÁN</button>
+  </div>
+
+  <div class="clear-wrap">
+    <button class="action-btn btn-clear" id="clearSavedBtn">🗑️ XÓA BÀI ĐÃ LƯU</button>
+  </div>
+
+  <footer class="note">Unit 1 – Exercise 9 | A Long and Healthy Life – Listening Practice</footer>
+
+</div>
+
+<script>
+/* =========================================================
+   DỮ LIỆU CÂU HỎI, PHƯƠNG ÁN VÀ ĐÁP ÁN CHÍNH THỨC
+   Đáp án: 1-A, 2-C, 3-D, 4-A, 5-B
+   options[0]=A, options[1]=B, options[2]=C, options[3]=D
+   Không tự ý thay đổi đáp án này.
+   ========================================================= */
+const questions = [
+    {
+        id: 1,
+        question: "What does the man want to do?",
+        options: [
+            "try out for the company basketball team",
+            "run a mountain marathon",
+            "join a soccer club",
+            "become a professional basketball coach"
+        ],
+        correctAnswer: "A",
+        explanation: "The man wants to try out for the company basketball team."
+    },
+    {
+        id: 2,
+        question: "What is the woman worried about?",
+        options: [
+            "her husband is becoming a fitness freak",
+            "the man works too much",
+            "her husband's health isn't good",
+            "her husband spends too much on sports gear"
+        ],
+        correctAnswer: "C",
+        explanation: "The woman is worried that her husband's health is not good enough for intense exercise."
+    },
+    {
+        id: 3,
+        question: "First, the woman suggests that her husband __________.",
+        options: [
+            "stop watching basketball games completely",
+            "visit a fitness trainer",
+            "start with light workouts",
+            "see a doctor"
+        ],
+        correctAnswer: "D",
+        explanation: "The woman first suggests that her husband should see a doctor."
+    },
+    {
+        id: 4,
+        question: "According to the woman, her husband should __________.",
+        options: [
+            "eat less fatty foods",
+            "consume less salt",
+            "eat more protein",
+            "stop eating vegetables at dinner"
+        ],
+        correctAnswer: "A",
+        explanation: "She advises her husband to eat less fatty food."
+    },
+    {
+        id: 5,
+        question: "Why does the man's wife recommend cycling?",
+        options: [
+            "It helps develop mental toughness.",
+            "It helps strengthen the heart.",
+            "It is good for improving muscle tone.",
+            "It can help him become a professional athlete."
+        ],
+        correctAnswer: "B",
+        explanation: "She recommends cycling because it helps strengthen the heart."
+    }
+];
+
+const OPTION_LETTERS = ["A", "B", "C", "D"];
+
+/* =========================================================
+   TRẠNG THÁI CHUNG CỦA BÀI TẬP
+   ========================================================= */
+let studentAnswers = {};   // { id: "A"/"B"/"C"/"D" }
+let isSubmitted = false;
+let resultData = null;
+let timerInterval = null;
+let secondsElapsed = 0;
+let timerStarted = false;
+
+// Khóa localStorage riêng cho Exercise 9, không ghi đè dữ liệu Exercise 8
+const STORAGE_KEY = "unit1Exercise9Listening";
+
+/* =========================================================
+   WEB AUDIO API - ÂM THANH HIỆU ỨNG
+   ========================================================= */
+let audioCtx = null;
+function getAudioCtx() {
+    if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    return audioCtx;
+}
+
+function isSfxEnabled() {
+    return document.getElementById("sfxToggle").checked;
+}
+
+function playClickSound() {
+    if (!isSfxEnabled()) return;
+    try {
+        const ctx = getAudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(700, ctx.currentTime);
+        gain.gain.setValueAtTime(0.12, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.12);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.12);
+    } catch (e) { /* Bỏ qua nếu trình duyệt không hỗ trợ */ }
+}
+
+function playCelebrateSound() {
+    if (!isSfxEnabled()) return;
+    try {
+        const ctx = getAudioCtx();
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.13);
+            gain.gain.setValueAtTime(0.15, ctx.currentTime + i * 0.13);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.13 + 0.25);
+            osc.connect(gain).connect(ctx.destination);
+            osc.start(ctx.currentTime + i * 0.13);
+            osc.stop(ctx.currentTime + i * 0.13 + 0.25);
+        });
+    } catch (e) { /* Bỏ qua nếu trình duyệt không hỗ trợ */ }
+}
+
+/* =========================================================
+   HIỆU ỨNG PHÁO GIẤY NHẸ (không cần thư viện ngoài)
+   ========================================================= */
+function launchConfetti() {
+    const colors = ["#e6236f", "#8a2be2", "#fff44f", "#2196c9", "#1e8a44"];
+    for (let i = 0; i < 40; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti-piece";
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDuration = (2 + Math.random() * 1.5) + "s";
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 4000);
+    }
+}
+
+/* =========================================================
+   ĐỊNH DẠNG THỜI GIAN mm:ss
+   ========================================================= */
+function formatTime(totalSeconds) {
+    const m = Math.floor(totalSeconds / 60).toString().padStart(2, "0");
+    const s = (totalSeconds % 60).toString().padStart(2, "0");
+    return m + ":" + s;
+}
+
+/* =========================================================
+   ĐỒNG HỒ ĐẾM THỜI GIAN
+   ========================================================= */
+function startTimerIfNeeded() {
+    if (timerStarted || isSubmitted) return;
+    timerStarted = true;
+    timerInterval = setInterval(() => {
+        secondsElapsed++;
+        document.getElementById("timerBox").textContent = "Thời gian: " + formatTime(secondsElapsed);
+        saveToStorage();
+    }, 1000);
+}
+
+function stopTimer() {
+    if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+}
+
+function resetTimer() {
+    stopTimer();
+    secondsElapsed = 0;
+    timerStarted = false;
+    document.getElementById("timerBox").textContent = "Thời gian: 00:00";
+}
+
+/* =========================================================
+   RENDER DANH SÁCH CÂU HỎI
+   ========================================================= */
+function renderQuestions() {
+    const list = document.getElementById("questionsList");
+    list.innerHTML = "";
+
+    questions.forEach((q) => {
+        const card = document.createElement("div");
+        card.className = "question-card";
+        card.id = "question-card-" + q.id;
+
+        const header = document.createElement("div");
+        header.className = "question-header";
+
+        const numCircle = document.createElement("div");
+        numCircle.className = "question-number";
+        numCircle.textContent = q.id;
+
+        const statementEl = document.createElement("div");
+        statementEl.className = "question-statement";
+        statementEl.textContent = "Question " + q.id + ": " + q.question;
+
+        header.appendChild(numCircle);
+        header.appendChild(statementEl);
+
+        const optionsList = document.createElement("div");
+        optionsList.className = "options-list";
+
+        q.options.forEach((optText, index) => {
+            const letter = OPTION_LETTERS[index];
+            const optBtn = document.createElement("button");
+            optBtn.className = "option-btn";
+            optBtn.id = "opt-" + q.id + "-" + letter;
+
+            const letterCircle = document.createElement("span");
+            letterCircle.className = "option-letter";
+            letterCircle.textContent = letter;
+
+            const textSpan = document.createElement("span");
+            textSpan.textContent = optText;
+
+            optBtn.appendChild(letterCircle);
+            optBtn.appendChild(textSpan);
+
+            optBtn.addEventListener("click", () => selectAnswer(q.id, letter));
+            optionsList.appendChild(optBtn);
+        });
+
+        const detailEl = document.createElement("div");
+        detailEl.className = "answer-detail";
+        detailEl.id = "detail-" + q.id;
+
+        card.appendChild(header);
+        card.appendChild(optionsList);
+        card.appendChild(detailEl);
+
+        list.appendChild(card);
+    });
+}
+
+/* =========================================================
+   XỬ LÝ KHI HỌC SINH CHỌN ĐÁP ÁN
+   ========================================================= */
+function selectAnswer(id, letter) {
+    if (isSubmitted) return; // Không cho sửa đáp án sau khi đã nộp bài
+
+    startTimerIfNeeded();
+    playClickSound();
+
+    studentAnswers[id] = letter; // Không tính 2 lần nếu đổi phương án, chỉ ghi đè
+    updateOptionUI(id);
+    updateProgress();
+    saveToStorage();
+}
+
+function updateOptionUI(id) {
+    OPTION_LETTERS.forEach(letter => {
+        const btn = document.getElementById("opt-" + id + "-" + letter);
+        if (btn) btn.classList.remove("selected");
+    });
+    const selectedLetter = studentAnswers[id];
+    if (selectedLetter) {
+        const btn = document.getElementById("opt-" + id + "-" + selectedLetter);
+        if (btn) btn.classList.add("selected");
+    }
+}
+
+/* =========================================================
+   CẬP NHẬT THANH TIẾN ĐỘ
+   ========================================================= */
+function updateProgress() {
+    const answered = Object.keys(studentAnswers).length;
+    const total = questions.length;
+    const percent = Math.round((answered / total) * 100);
+
+    document.getElementById("progressLabel").textContent =
+        "Đã hoàn thành: " + answered + "/" + total + " câu – " + percent + "%";
+    document.getElementById("progressFill").style.width = percent + "%";
+}
+
+/* =========================================================
+   HIỂN THỊ THÔNG BÁO TẠM THỜI
+   ========================================================= */
+function showNotice(message) {
+    const box = document.getElementById("noticeBox");
+    box.textContent = message;
+    box.style.display = "block";
+    setTimeout(() => { box.style.display = "none"; }, 4000);
+}
+
+/* =========================================================
+   XỬ LÝ KHI BẤM NÚT "KIỂM TRA KẾT QUẢ"
+   ========================================================= */
+document.getElementById("checkBtn").addEventListener("click", () => {
+    if (isSubmitted) return;
+
+    const firstUnanswered = questions.find(q => studentAnswers[q.id] === undefined);
+    if (firstUnanswered) {
+        showNotice("Bạn chưa hoàn thành tất cả các câu hỏi. Hãy kiểm tra lại nhé!");
+        const card = document.getElementById("question-card-" + firstUnanswered.id);
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+        card.classList.add("highlight");
+        setTimeout(() => card.classList.remove("highlight"), 2000);
+        return;
+    }
+
+    gradeExercise();
+});
+
+/* =========================================================
+   CHẤM ĐIỂM BÀI LÀM
+   ========================================================= */
+function gradeExercise() {
+    stopTimer();
+    isSubmitted = true;
+
+    let correctCount = 0;
+
+    questions.forEach(q => {
+        const studentLetter = studentAnswers[q.id];
+        const isCorrect = studentLetter === q.correctAnswer;
+        if (isCorrect) correctCount++;
+
+        OPTION_LETTERS.forEach(letter => {
+            const btn = document.getElementById("opt-" + q.id + "-" + letter);
+            if (btn) btn.classList.add("disabled");
+        });
+
+        const correctBtn = document.getElementById("opt-" + q.id + "-" + q.correctAnswer);
+        if (correctBtn) correctBtn.classList.add("correct-answer");
+
+        const detailEl = document.getElementById("detail-" + q.id);
+        if (!isCorrect) {
+            const wrongBtn = document.getElementById("opt-" + q.id + "-" + studentLetter);
+            if (wrongBtn) wrongBtn.classList.add("wrong-answer");
+            detailEl.textContent = "Your answer: " + studentLetter + "  |  Correct answer: " + q.correctAnswer;
+            detailEl.style.display = "block";
+        }
+    });
+
+    const wrongCount = questions.length - correctCount;
+    const score = correctCount * 2;
+    const percent = Math.round((correctCount / questions.length) * 100);
+
+    resultData = { correctCount, wrongCount, score, percent, timeText: formatTime(secondsElapsed) };
+
+    displayResult(resultData);
+    renderAnswerKey();
+    saveToStorage();
+
+    document.getElementById("checkBtn").style.display = "none";
+    document.getElementById("actionButtons").style.display = "flex";
+
+    if (correctCount === questions.length) {
+        playCelebrateSound();
+        launchConfetti();
+    }
+}
+
+/* =========================================================
+   HIỂN THỊ BẢNG KẾT QUẢ
+   ========================================================= */
+function displayResult(data) {
+    document.getElementById("rCorrect").textContent = "Số câu đúng: " + data.correctCount + "/5";
+    document.getElementById("rWrong").textContent = "Số câu sai: " + data.wrongCount + "/5";
+    document.getElementById("rScore").textContent = "Điểm: " + data.score + "/10";
+    document.getElementById("rPercent").textContent = "Tỉ lệ chính xác: " + data.percent + "%";
+    document.getElementById("rTime").textContent = "Thời gian hoàn thành: " + data.timeText;
+
+    let feedbackEn = "", feedbackVi = "", icons = "", medal = "🏅";
+    const c = data.correctCount;
+
+    if (c === 5) {
+        feedbackEn = "Excellent! You understood the conversation very well!";
+        feedbackVi = "Xuất sắc! Em đã nghe và hiểu đầy đủ nội dung đoạn hội thoại.";
+        icons = "🏅 ⭐ 🎉";
+        medal = "🏆";
+    } else if (c === 4) {
+        feedbackEn = "Very good! You understood most of the important information.";
+        feedbackVi = "Rất tốt! Em chỉ cần chú ý thêm một vài chi tiết nhỏ.";
+        medal = "🥈";
+    } else if (c === 3) {
+        feedbackEn = "Good effort! Listen again and pay attention to the details.";
+        feedbackVi = "Em đã nắm được nội dung chính. Hãy nghe lại để hiểu rõ các chi tiết hơn.";
+        medal = "🥉";
+    } else if (c === 1 || c === 2) {
+        feedbackEn = "Keep practising! Listen to the conversation again and try once more.";
+        feedbackVi = "Em hãy nghe lại và chú ý các từ khóa quan trọng nhé!";
+        medal = "📘";
+    } else {
+        feedbackEn = "Don't give up! Listen carefully to each part of the conversation.";
+        feedbackVi = "Đừng nản lòng! Mỗi lần nghe lại sẽ giúp em tiến bộ hơn.";
+        medal = "📘";
+    }
+
+    document.getElementById("resultMedal").textContent = medal;
+    document.getElementById("feedbackEn").textContent = feedbackEn;
+    document.getElementById("feedbackVi").textContent = feedbackVi;
+    document.getElementById("celebrateIcons").textContent = icons;
+
+    document.getElementById("resultSection").style.display = "block";
+    document.getElementById("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+/* =========================================================
+   HIỂN THỊ BẢNG ĐÁP ÁN VÀ GIẢI THÍCH (chỉ sau khi nộp bài)
+   ========================================================= */
+function renderAnswerKey() {
+    const list = document.getElementById("explanationList");
+    list.innerHTML = "";
+
+    questions.forEach(q => {
+        const studentLetter = studentAnswers[q.id];
+        const isCorrect = studentLetter === q.correctAnswer;
+
+        const item = document.createElement("div");
+        item.className = "explanation-item";
+
+        let html = "<span class='exp-title'>Question " + q.id + " – Answer " + q.correctAnswer + ":</span> " + q.explanation;
+        if (!isCorrect) {
+            html += "<br><span class='exp-your'>Your answer: " + studentLetter + "</span> &nbsp;|&nbsp; <span class='exp-correct'>Correct answer: " + q.correctAnswer + "</span>";
+        }
+        item.innerHTML = html;
+        list.appendChild(item);
+    });
+}
+
+/* =========================================================
+   NÚT "LÀM LẠI"
+   ========================================================= */
+document.getElementById("redoBtn").addEventListener("click", () => {
+    studentAnswers = {};
+    isSubmitted = false;
+    resultData = null;
+
+    resetTimer();
+    renderQuestions();
+    updateProgress();
+
+    document.getElementById("resultSection").style.display = "none";
+    document.getElementById("answerKeySection").style.display = "none";
+    document.getElementById("actionButtons").style.display = "none";
+    document.getElementById("checkBtn").style.display = "inline-block";
+    document.getElementById("noticeBox").style.display = "none";
+
+    const audio = document.getElementById("listeningAudio");
+    audio.pause();
+    audio.currentTime = 0;
+
+    saveToStorage();
+
+    document.querySelector(".audio-section").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+/* =========================================================
+   NÚT "NGHE LẠI"
+   ========================================================= */
+document.getElementById("relistenBtn").addEventListener("click", () => {
+    const audio = document.getElementById("listeningAudio");
+    document.querySelector(".audio-section").scrollIntoView({ behavior: "smooth", block: "start" });
+    audio.currentTime = 0;
+    audio.play().catch(() => {});
+});
+
+/* =========================================================
+   NÚT TUA LẠI 10 GIÂY / NGHE LẠI TỪ ĐẦU
+   ========================================================= */
+document.getElementById("rewind10Btn").addEventListener("click", () => {
+    const audio = document.getElementById("listeningAudio");
+    audio.currentTime = Math.max(0, audio.currentTime - 10);
+});
+
+document.getElementById("restartBtn").addEventListener("click", () => {
+    const audio = document.getElementById("listeningAudio");
+    audio.currentTime = 0;
+});
+
+/* =========================================================
+   NÚT "XEM ĐÁP ÁN"
+   ========================================================= */
+document.getElementById("showAnswerBtn").addEventListener("click", () => {
+    if (!isSubmitted) return;
+    const section = document.getElementById("answerKeySection");
+    section.style.display = section.style.display === "block" ? "none" : "block";
+    if (section.style.display === "block") {
+        section.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+});
+
+/* =========================================================
+   NÚT "XÓA BÀI ĐÃ LƯU"
+   ========================================================= */
+document.getElementById("clearSavedBtn").addEventListener("click", () => {
+    const confirmDelete = confirm("Bạn có chắc chắn muốn xóa toàn bộ bài làm đã lưu không?");
+    if (confirmDelete) {
+        localStorage.removeItem(STORAGE_KEY);
+        studentAnswers = {};
+        isSubmitted = false;
+        resultData = null;
+        resetTimer();
+        renderQuestions();
+        updateProgress();
+        document.getElementById("resultSection").style.display = "none";
+        document.getElementById("answerKeySection").style.display = "none";
+        document.getElementById("actionButtons").style.display = "none";
+        document.getElementById("checkBtn").style.display = "inline-block";
+        showNotice("Đã xóa bài làm đã lưu.");
+    }
+});
+
+/* =========================================================
+   NÚT TOÀN MÀN HÌNH
+   ========================================================= */
+document.getElementById("fullscreenBtn").addEventListener("click", () => {
+    if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+    } else {
+        document.exitFullscreen();
+    }
+});
+
+/* =========================================================
+   NÚT ẨN/HIỆN IDIOMS
+   ========================================================= */
+document.getElementById("idiomsToggleBtn").addEventListener("click", (e) => {
+    e.stopPropagation();
+    toggleIdioms();
+});
+document.getElementById("idiomsHeaderToggle").addEventListener("click", toggleIdioms);
+
+function toggleIdioms() {
+    const body = document.getElementById("idiomsBody");
+    const btn = document.getElementById("idiomsToggleBtn");
+    if (body.style.display === "none") {
+        body.style.display = "flex";
+        btn.textContent = "ẨN IDIOMS";
+    } else {
+        body.style.display = "none";
+        btn.textContent = "HIỆN IDIOMS";
+    }
+}
+
+/* =========================================================
+   BẮT ĐẦU ĐỒNG HỒ KHI HỌC SINH BẤM PHÁT ÂM THANH LẦN ĐẦU
+   ========================================================= */
+document.getElementById("listeningAudio").addEventListener("play", () => {
+    startTimerIfNeeded();
+});
+
+/* =========================================================
+   LƯU DỮ LIỆU VÀO localStorage (khóa riêng: unit1Exercise9Listening)
+   ========================================================= */
+function saveToStorage() {
+    const data = { studentAnswers, isSubmitted, resultData, secondsElapsed };
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    } catch (e) { /* Bỏ qua lỗi lưu trữ nếu có */ }
+}
+
+/* =========================================================
+   KHÔI PHỤC DỮ LIỆU TỪ localStorage KHI TẢI LẠI TRANG
+   ========================================================= */
+function loadFromStorage() {
+    try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+
+        const data = JSON.parse(raw);
+        studentAnswers = data.studentAnswers || {};
+        secondsElapsed = data.secondsElapsed || 0;
+
+        Object.keys(studentAnswers).forEach(id => {
+            updateOptionUI(Number(id));
+        });
+        updateProgress();
+
+        document.getElementById("timerBox").textContent = "Thời gian: " + formatTime(secondsElapsed);
+
+        if (data.isSubmitted && data.resultData) {
+            isSubmitted = true;
+            resultData = data.resultData;
+
+            questions.forEach(q => {
+                const studentLetter = studentAnswers[q.id];
+                const isCorrect = studentLetter === q.correctAnswer;
+
+                OPTION_LETTERS.forEach(letter => {
+                    const btn = document.getElementById("opt-" + q.id + "-" + letter);
+                    if (btn) btn.classList.add("disabled");
+                });
+
+                const correctBtn = document.getElementById("opt-" + q.id + "-" + q.correctAnswer);
+                if (correctBtn) correctBtn.classList.add("correct-answer");
+
+                const detailEl = document.getElementById("detail-" + q.id);
+                if (!isCorrect) {
+                    const wrongBtn = document.getElementById("opt-" + q.id + "-" + studentLetter);
+                    if (wrongBtn) wrongBtn.classList.add("wrong-answer");
+                    detailEl.textContent = "Your answer: " + studentLetter + "  |  Correct answer: " + q.correctAnswer;
+                    detailEl.style.display = "block";
+                }
+            });
+
+            displayResult(resultData);
+            renderAnswerKey();
+            document.getElementById("checkBtn").style.display = "none";
+            document.getElementById("actionButtons").style.display = "flex";
+        }
+    } catch (e) { /* Nếu dữ liệu lỗi, bỏ qua và bắt đầu bài mới */ }
+}
+
+/* =========================================================
+   KHỞI TẠO TRANG
+   ========================================================= */
+renderQuestions();
+loadFromStorage();
+updateProgress();
+</script>
+
+</body>
+</html>
